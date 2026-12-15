@@ -7,7 +7,7 @@ The PR must come from the repository owner or a major contributor, from a person
 ## Current submission
 
 - Pull request: <https://github.com/hacs/default/pull/15315>
-- Latest release: <https://github.com/allanpersson/hacs-EventCountdown/releases/tag/v1.1.2>
+- Latest release: <https://github.com/allanpersson/EventCountdown/releases/tag/v1.1.3>
 - Current HACS Action and hassfest job links are in the PR body.
 
 The steps below document how the submission was prepared and how to refresh it for a future release.
@@ -31,7 +31,7 @@ See [marketplace.md](marketplace.md) for the full checklist.
 
 ```bash
 git add .
-git commit -m "Update Event Countdown 1.1.2 Marketplace metadata (1.1.2+build.26)"
+git commit -m "Update Event Countdown 1.1.3 Marketplace metadata (1.1.3+build.27)"
 git push
 ```
 
@@ -51,13 +51,13 @@ Do not create the release before these jobs have passed.
 ## 3. Create the release
 
 ```bash
-git tag v1.1.2
-git push origin v1.1.2
+git tag v1.1.3
+git push origin v1.1.3
 ```
 
 The **Release** workflow runs the checks again, builds `event_countdown.zip` with `manifest.json` at the archive root, and creates a full GitHub release. Copy the release URL, for example:
 
-`https://github.com/allanpersson/hacs-EventCountdown/releases/tag/v1.1.2`
+`https://github.com/allanpersson/EventCountdown/releases/tag/v1.1.3`
 
 Then run through [release-checklist.md](release-checklist.md) before submitting the catalog PR.
 
@@ -70,7 +70,7 @@ The easiest route is the GitHub web editor:
 3. Add this line **after** `"all-right-LLC/ha-opush",` and **before** `"AllonGit/energy_hub_poland",`:
 
    ```json
-   "allanpersson/hacs-EventCountdown",
+   "allanpersson/EventCountdown",
    ```
 
    The surrounding lines should look like this:
@@ -78,7 +78,7 @@ The easiest route is the GitHub web editor:
    ```json
    "aljopro/ha-hp-printers",
    "all-right-LLC/ha-opush",
-   "allanpersson/hacs-EventCountdown",
+   "allanpersson/EventCountdown",
    "AllonGit/energy_hub_poland",
    ```
 
@@ -96,7 +96,7 @@ git fetch upstream
 git checkout -b add-event-countdown upstream/master
 # Add the line after "all-right-LLC/ha-opush",
 git add integration
-git commit -m "Add allanpersson/hacs-EventCountdown"
+git commit -m "Add allanpersson/EventCountdown"
 git push origin add-event-countdown
 ```
 
@@ -107,7 +107,7 @@ Then open the PR from your fork to `hacs/default:master`.
 Use this title:
 
 ```text
-Adds new integration [allanpersson/hacs-EventCountdown]
+Adds new integration [allanpersson/EventCountdown]
 ```
 
 Use this body, replacing the three links with the real URLs:
@@ -124,7 +124,7 @@ Use this body, replacing the three links with the real URLs:
 
 ## Links
 
-Link to current release: https://github.com/allanpersson/hacs-EventCountdown/releases/tag/v1.1.2
+Link to current release: https://github.com/allanpersson/EventCountdown/releases/tag/v1.1.3
 Link to successful HACS action (without the `ignore` key): <HACS_ACTION_JOB_URL>
 Link to successful hassfest action (if integration): <HASSFEST_JOB_URL>
 ```

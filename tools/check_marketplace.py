@@ -125,8 +125,8 @@ def main() -> int:
         errors.append("README.md: missing My Home Assistant repository link")
     if "owner=allanpersson" not in readme:
         errors.append("README.md: My link must use owner=allanpersson")
-    if "repository=hacs-EventCountdown" not in readme:
-        errors.append("README.md: My link must use repository=hacs-EventCountdown")
+    if "repository=EventCountdown" not in readme:
+        errors.append("README.md: My link must use repository=EventCountdown")
     if "category=integration" not in readme:
         errors.append("README.md: My link must use category=integration")
     if re.search(r"^#{2,3}\s+Dansk\b", readme, re.MULTILINE):

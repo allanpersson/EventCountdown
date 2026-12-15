@@ -11,7 +11,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "allanpersson/hacs-EventCountdown")
+REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "allanpersson/EventCountdown")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 ASSET_NAME = "event_countdown.zip"
 

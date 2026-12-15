@@ -15,7 +15,7 @@ STRINGS_FILE = ROOT / "custom_components" / "event_countdown" / "strings.json"
 EN_FILE = ROOT / "custom_components" / "event_countdown" / "translations" / "en.json"
 DA_FILE = ROOT / "custom_components" / "event_countdown" / "translations" / "da.json"
 ICON_FILE = ROOT / "custom_components" / "event_countdown" / "brand" / "icon.png"
-REPOSITORY_URL = "https://github.com/allanpersson/hacs-EventCountdown"
+REPOSITORY_URL = "https://github.com/allanpersson/EventCountdown"
 
 
 def _read_json(path: Path) -> dict:

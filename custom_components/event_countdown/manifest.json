@@ -9,10 +9,10 @@
     "@allanpersson"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/allanpersson/hacs-EventCountdown",
+  "documentation": "https://github.com/allanpersson/EventCountdown",
   "integration_type": "service",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/allanpersson/hacs-EventCountdown/issues",
+  "issue_tracker": "https://github.com/allanpersson/EventCountdown/issues",
   "requirements": [],
-  "version": "1.1.2"
+  "version": "1.1.3"
 }

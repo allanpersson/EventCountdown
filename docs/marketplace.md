@@ -4,7 +4,7 @@ Home Assistant 2026.11 replaced the standalone HACS integration with the built-i
 
 ## Current status
 
-As of **2026-12-15**, `allanpersson/hacs-EventCountdown` is **not** in the default catalog yet. Its default-catalog pull request is open for review:
+As of **2026-12-15**, `allanpersson/EventCountdown` is **not** in the default catalog yet. Its default-catalog pull request is open for review:
 
 - Event Countdown: <https://github.com/hacs/default/pull/15315>
 - Hygge Games: <https://github.com/hacs/default/pull/15427>
@@ -14,7 +14,7 @@ Until the repository is listed, use:
 1. **Settings → Marketplace → Add from link** (Home Assistant 2026.11+), or
 2. **HACS → Integrations → Custom repositories** (Home Assistant 2026.10 and older).
 
-Enter `https://github.com/allanpersson/hacs-EventCountdown` and choose **Integration**.
+Enter `https://github.com/allanpersson/EventCountdown` and choose **Integration**.
 
 ## Default-catalog requirements
 
@@ -69,8 +69,8 @@ The workflows in `.github/workflows/` run these checks. The release workflow cre
 4. Push a tag that matches the manifest version:
 
    ```bash
-   git tag v1.1.2
-   git push origin v1.1.2
+   git tag v1.1.3
+   git push origin v1.1.3
    ```
 
 5. Wait for the **Release** workflow. It runs Ruff, pytest, the metadata check, builds `event_countdown.zip`, and creates the GitHub release.
@@ -85,14 +85,14 @@ The complete, copy-paste-ready guide is in [hacs-default-pr.md](hacs-default-pr.
 
 1. Finish the repository settings (description, topics, Issues, Actions) and push the code.
 2. Wait for the **Validate** workflow to pass (HACS Action + hassfest).
-3. Create the release `v1.1.2` and copy the release URL.
+3. Create the release `v1.1.3` and copy the release URL.
 4. Fork [`hacs/default`](https://github.com/hacs/default), create a branch from `master`, and add this line after `"all-right-LLC/ha-opush",`:
 
    ```json
-   "allanpersson/hacs-EventCountdown",
+   "allanpersson/EventCountdown",
    ```
 
-5. Open the pull request against `master` with the title `Adds new integration [allanpersson/hacs-EventCountdown]`.
+5. Open the pull request against `master` with the title `Adds new integration [allanpersson/EventCountdown]`.
 6. Use the official `hacs/default` PR template. It requires direct links to:
    - the current release,
    - the successful HACS Action job (without an `ignore` key),

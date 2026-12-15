@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.3 — 2026-12-15 (build 27)
+
+### Changed
+
+- Renamed the GitHub repository to `allanpersson/EventCountdown` so it no longer contains "HACS" in the repository name, as required for the default catalog.
+- Updated documentation, issue templates, manifest links and helper URLs to the new repository path.
+- No functional integration changes.
+
 ## 1.1.2 — 2026-12-15 (build 26)
 
 ### Fixed

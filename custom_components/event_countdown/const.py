@@ -5,7 +5,7 @@ from __future__ import annotations
 DOMAIN = "event_countdown"
 NAME = "Event Countdown"
 GLOBAL_ENTRY_TITLE = "⚙️ Event Countdown Configuration"
-DOCUMENTATION_URL = "https://github.com/allanpersson/hacs-EventCountdown"
+DOCUMENTATION_URL = "https://github.com/allanpersson/EventCountdown"
 
 ENTRY_TYPE = "entry_type"
 ENTRY_TYPE_GLOBAL = "global"

@@ -12,7 +12,7 @@
 Please do not open a public issue for a security problem. Use GitHub's private
 vulnerability reporting:
 
-<https://github.com/allanpersson/hacs-EventCountdown/security/advisories/new>
+<https://github.com/allanpersson/EventCountdown/security/advisories/new>
 
 Include:
 

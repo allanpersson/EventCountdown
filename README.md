@@ -3,11 +3,11 @@
 <img src="custom_components/event_countdown/brand/icon.png" alt="Event Countdown icon" width="96" align="right">
 
 <!-- ha-marketplace:exclude-start -->
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=allanpersson&repository=hacs-EventCountdown&category=integration)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=allanpersson&repository=EventCountdown&category=integration)
 [![Marketplace custom repository](https://img.shields.io/badge/Marketplace-custom%20repository-blue.svg)](docs/marketplace.md)
 [![HACS custom repository](https://img.shields.io/badge/HACS-custom-orange.svg)](https://hacs.xyz)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Validate](https://github.com/allanpersson/hacs-EventCountdown/actions/workflows/validate.yml/badge.svg)](https://github.com/allanpersson/hacs-EventCountdown/actions/workflows/validate.yml)
+[![Validate](https://github.com/allanpersson/EventCountdown/actions/workflows/validate.yml/badge.svg)](https://github.com/allanpersson/EventCountdown/actions/workflows/validate.yml)
 <!-- ha-marketplace:exclude-end -->
 
 Event Countdown is a Home Assistant integration that creates one sensor per upcoming event — birthdays, anniversaries, and one-time events. Each sensor knows how many days remain, calculates age or anniversary years, can show a picture, and turns `true` when the event is close enough to be shown on a dashboard.
@@ -40,7 +40,7 @@ The default-catalog pull request is in review. Until it is merged, add the repos
 
 1. Open **Settings → Marketplace** (or **HACS → Integrations** on Home Assistant 2026.10 and older).
 2. Choose **Add from link** / **Custom repositories** and enter:
-   `https://github.com/allanpersson/hacs-EventCountdown`
+   `https://github.com/allanpersson/EventCountdown`
 3. Select type **Integration** and install **Event Countdown**.
 4. Restart Home Assistant if prompted.
 5. Go to **Settings → Devices & services → Add integration → Event Countdown**.
@@ -59,7 +59,7 @@ See [docs/marketplace.md](docs/marketplace.md) for the default-catalog status an
 
 ### Manual
 
-Download `event_countdown.zip` from the [latest release](https://github.com/allanpersson/hacs-EventCountdown/releases/latest) and extract it to `config/custom_components/event_countdown/` so that `manifest.json` sits directly in that folder. Restart Home Assistant and add the integration as above.
+Download `event_countdown.zip` from the [latest release](https://github.com/allanpersson/EventCountdown/releases/latest) and extract it to `config/custom_components/event_countdown/` so that `manifest.json` sits directly in that folder. Restart Home Assistant and add the integration as above.
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
