@@ -55,7 +55,7 @@ also tracks a monotonically increasing build number and `full_version`
 1. Update `CHANGELOG.md` with a section for the release, for example:
 
    ```markdown
-   ## 1.1.1 — 2026-12-15 (build 25)
+   ## 1.1.2 — 2026-12-15 (build 26)
    ```
 
    The release workflow extracts this section for the GitHub release notes.
@@ -63,8 +63,8 @@ also tracks a monotonically increasing build number and `full_version`
 3. Push a tag matching the manifest version, for example:
 
    ```bash
-   git tag v1.1.1
-   git push origin v1.1.1
+   git tag v1.1.2
+   git push origin v1.1.2
    ```
 
 4. The release workflow runs the checks, builds `event_countdown.zip`, and

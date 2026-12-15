@@ -17,7 +17,7 @@ Use this checklist after pushing the release tag and after the Marketplace/HACS 
 
 ## 2. GitHub release
 
-- [ ] The release tag is `v1.1.1` (or the current `v<manifest version>`).
+- [ ] The release tag is `v1.1.2` (or the current `v<manifest version>`).
 - [ ] The release is a normal release, not a draft or prerelease.
 - [ ] The asset `event_countdown.zip` is attached.
 - [ ] The release notes contain the section from `CHANGELOG.md` and the install hint.
@@ -43,7 +43,7 @@ Expected:
 ## 4. Install or update through Marketplace/HACS
 
 - [ ] Add the repository as a custom repository, or update the existing installation.
-- [ ] HACS/Marketplace shows version `1.1.1`.
+- [ ] HACS/Marketplace shows version `1.1.2`.
 - [ ] Restart Home Assistant if prompted.
 - [ ] The integration starts without errors.
 
@@ -109,7 +109,7 @@ Expected:
 ## 6. Upgrade test from 1.0.x
 
 - [ ] Install the previous version and create a few events.
-- [ ] Update to 1.1.1.
+- [ ] Update to 1.1.2.
 - [ ] The config entries migrate to version 6.
 - [ ] Existing event sensors keep their entity IDs and state.
 - [ ] Old fixed-slot entities are removed.

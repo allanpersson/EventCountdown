@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.2 — 2026-12-15 (build 26)
+
+### Fixed
+
+- Updated the default-catalog insertion instructions for the new upstream entry `all-right-LLC/ha-opush`; Event Countdown is now placed after it in casefold order.
+
 ## 1.1.1 — 2026-12-15 (build 25)
 
 ### Added

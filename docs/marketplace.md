@@ -69,8 +69,8 @@ The workflows in `.github/workflows/` run these checks. The release workflow cre
 4. Push a tag that matches the manifest version:
 
    ```bash
-   git tag v1.1.1
-   git push origin v1.1.1
+   git tag v1.1.2
+   git push origin v1.1.2
    ```
 
 5. Wait for the **Release** workflow. It runs Ruff, pytest, the metadata check, builds `event_countdown.zip`, and creates the GitHub release.
@@ -85,8 +85,8 @@ The complete, copy-paste-ready guide is in [hacs-default-pr.md](hacs-default-pr.
 
 1. Finish the repository settings (description, topics, Issues, Actions) and push the code.
 2. Wait for the **Validate** workflow to pass (HACS Action + hassfest).
-3. Create the release `v1.1.1` and copy the release URL.
-4. Fork [`hacs/default`](https://github.com/hacs/default), create a branch from `master`, and add this line after `"aljopro/ha-hp-printers",`:
+3. Create the release `v1.1.2` and copy the release URL.
+4. Fork [`hacs/default`](https://github.com/hacs/default), create a branch from `master`, and add this line after `"all-right-LLC/ha-opush",`:
 
    ```json
    "allanpersson/hacs-EventCountdown",
