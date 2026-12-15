@@ -17,7 +17,7 @@ Use this checklist after pushing the release tag and after the Marketplace/HACS 
 
 ## 2. GitHub release
 
-- [ ] The release tag is `v1.1.0` (or the current `v<manifest version>`).
+- [ ] The release tag is `v1.1.1` (or the current `v<manifest version>`).
 - [ ] The release is a normal release, not a draft or prerelease.
 - [ ] The asset `event_countdown.zip` is attached.
 - [ ] The release notes contain the section from `CHANGELOG.md` and the install hint.
@@ -43,7 +43,7 @@ Expected:
 ## 4. Install or update through Marketplace/HACS
 
 - [ ] Add the repository as a custom repository, or update the existing installation.
-- [ ] HACS/Marketplace shows version `1.1.0`.
+- [ ] HACS/Marketplace shows version `1.1.1`.
 - [ ] Restart Home Assistant if prompted.
 - [ ] The integration starts without errors.
 
@@ -109,7 +109,7 @@ Expected:
 ## 6. Upgrade test from 1.0.x
 
 - [ ] Install the previous version and create a few events.
-- [ ] Update to 1.1.0.
+- [ ] Update to 1.1.1.
 - [ ] The config entries migrate to version 6.
 - [ ] Existing event sensors keep their entity IDs and state.
 - [ ] Old fixed-slot entities are removed.
@@ -122,7 +122,17 @@ Expected:
 - [ ] The Marketplace catalog lists the repository after the next scan.
 - [ ] A fresh install from the catalog works without adding a custom repository.
 
-## 8. If something fails
+## 8. Issue automation
+
+- [ ] Repository secret `OPENCODE_API_KEY` is set (and optionally variable `OPENCODE_MODEL`).
+- [ ] Labels `ai-triage` and `ai-fix` exist.
+- [ ] **Allow GitHub Actions to create and approve pull requests** is enabled under **Settings → Actions → General → Workflow permissions**.
+- [ ] Adding `ai-triage` to an issue posts one triage comment and changes no files.
+- [ ] Commenting `/oc fix` on a small open issue creates or updates a draft PR and runs the repository checks.
+- [ ] A failed check run comments on the issue instead of opening a broken PR.
+- [ ] No automated PR is merged without human review.
+
+## 9. If something fails
 
 - Fix the issue and bump the build or patch version with `python tools/bump_version.py` (or `patch`).
 - Add a changelog section for the new version.

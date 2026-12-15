@@ -4,6 +4,14 @@ The Marketplace (and HACS) uses the [`hacs/default`](https://github.com/hacs/def
 
 The PR must come from the repository owner or a major contributor, from a personal GitHub account, and it must be editable. You are the owner, so submit it yourself.
 
+## Current submission
+
+- Pull request: <https://github.com/hacs/default/pull/15315>
+- Latest release: <https://github.com/allanpersson/hacs-EventCountdown/releases/tag/v1.1.1>
+- Current HACS Action and hassfest job links are in the PR body.
+
+The steps below document how the submission was prepared and how to refresh it for a future release.
+
 ## 1. Finish the repository settings first
 
 The catalog checks the repository itself, not only the code.
@@ -23,7 +31,7 @@ See [marketplace.md](marketplace.md) for the full checklist.
 
 ```bash
 git add .
-git commit -m "Modernize Event Countdown for Marketplace (1.1.0+build.24)"
+git commit -m "Add Event Countdown 1.1.1 Marketplace checks (1.1.1+build.25)"
 git push
 ```
 
@@ -43,13 +51,13 @@ Do not create the release before these jobs have passed.
 ## 3. Create the release
 
 ```bash
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.1.1
+git push origin v1.1.1
 ```
 
 The **Release** workflow runs the checks again, builds `event_countdown.zip` with `manifest.json` at the archive root, and creates a full GitHub release. Copy the release URL, for example:
 
-`https://github.com/allanpersson/hacs-EventCountdown/releases/tag/v1.1.0`
+`https://github.com/allanpersson/hacs-EventCountdown/releases/tag/v1.1.1`
 
 Then run through [release-checklist.md](release-checklist.md) before submitting the catalog PR.
 
@@ -98,7 +106,7 @@ Then open the PR from your fork to `hacs/default:master`.
 Use this title:
 
 ```text
-Add allanpersson/hacs-EventCountdown
+Adds new integration [allanpersson/hacs-EventCountdown]
 ```
 
 Use this body, replacing the three links with the real URLs:
@@ -115,7 +123,7 @@ Use this body, replacing the three links with the real URLs:
 
 ## Links
 
-Link to current release: https://github.com/allanpersson/hacs-EventCountdown/releases/tag/v1.1.0
+Link to current release: https://github.com/allanpersson/hacs-EventCountdown/releases/tag/v1.1.1
 Link to successful HACS action (without the `ignore` key): <HACS_ACTION_JOB_URL>
 Link to successful hassfest action (if integration): <HASSFEST_JOB_URL>
 ```
@@ -130,10 +138,4 @@ The review backlog can take months. That is normal. Until then, the custom-repos
 
 ## 7. Hygge Games
 
-`allanpersson/hyggespil` is not in the `hacs/default` integration list either, as of 2026-11-30. If you want Hygge Games listed too, submit a separate PR with the same checklist and add:
-
-```json
-"allanpersson/hyggespil",
-```
-
-The two repositories get separate PRs and separate reviews.
+`allanpersson/hyggespil` is also submitted as a separate default-catalog pull request: <https://github.com/hacs/default/pull/15427>. Each repository gets its own PR and review.

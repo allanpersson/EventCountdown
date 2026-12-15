@@ -55,7 +55,7 @@ also tracks a monotonically increasing build number and `full_version`
 1. Update `CHANGELOG.md` with a section for the release, for example:
 
    ```markdown
-   ## 1.1.0 — 2026-11-30 (build 24)
+   ## 1.1.1 — 2026-12-15 (build 25)
    ```
 
    The release workflow extracts this section for the GitHub release notes.
@@ -63,8 +63,8 @@ also tracks a monotonically increasing build number and `full_version`
 3. Push a tag matching the manifest version, for example:
 
    ```bash
-   git tag v1.1.0
-   git push origin v1.1.0
+   git tag v1.1.1
+   git push origin v1.1.1
    ```
 
 4. The release workflow runs the checks, builds `event_countdown.zip`, and
@@ -77,10 +77,19 @@ After the release, run through [docs/release-checklist.md](docs/release-checklis
 The config-entry domain is `event_countdown` and must not be renamed. Changing
 it would break existing installations, entity IDs, and stored config entries.
 
+## Issue automation
+
+New issues and owner-triggered `/oc fix` commands are handled by OpenCode
+workflows. See [docs/issue-automation.md](docs/issue-automation.md) for the
+required secret, labels, commands and guardrails.
+
 ## Pull requests
 
 - Keep the change focused.
 - Add or update tests for logic changes.
-- Update the English and Danish text together.
+- The README and repository documentation are English-only. The integration
+  text itself is available in English and Danish; update both together.
+- Add tests for special characters (æ, ø, å, emoji, non-Latin names) when
+  changing text handling.
 - Do not commit personal event data, pictures, tokens, or logs containing
   personal information.

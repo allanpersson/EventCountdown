@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "0 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -49,10 +51,26 @@ jobs:
         run: python -m pytest -q
       - name: Version metadata
         run: python tools/check_versions.py
+      - name: Marketplace readiness
+        run: python tools/check_marketplace.py
       - name: Build release zip
         run: python tools/build_zip.py /tmp/event_countdown.zip
       - name: Check release zip
         run: python tools/check_zip.py /tmp/event_countdown.zip
+
+  release:
+    name: Latest release asset
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check latest release asset
+        run: python tools/check_release.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
   json:
     name: JSON and workflows
@@ -90,8 +108,10 @@ jobs:
           import yaml
 
           errors = 0
-          for path in list(pathlib.Path(".github/workflows").glob("*.yml")) + list(
-              pathlib.Path(".github/ISSUE_TEMPLATE").glob("*.yml")
+          for path in (
+              list(pathlib.Path(".github/workflows").glob("*.yml"))
+              + list(pathlib.Path(".github/ISSUE_TEMPLATE").glob("*.yml"))
+              + [pathlib.Path(".github/dependabot.yml")]
           ):
               try:
                   yaml.safe_load(path.read_text(encoding="utf-8"))

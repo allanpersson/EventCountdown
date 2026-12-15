@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here.
 
+## 1.1.1 — 2026-12-15 (build 25)
+
+### Added
+
+- My Home Assistant Marketplace link badge in the README.
+- Home Assistant 2026.12 README exclusion markers around the GitHub-only installation steps.
+- `tools/check_marketplace.py` for manifest categories, key order, brand image sizes, My link badge and README exclusion markers.
+- `tools/check_release.py` and a scheduled check that the latest release still contains a valid `event_countdown.zip`.
+- Daily scheduled validation and weekly Dependabot updates for GitHub Actions.
+- OpenCode issue automation: read-only triage and owner-triggered `/oc fix` / `ai-fix` draft PRs with guardrails (`docs/issue-automation.md`).
+- Removal instructions in the README.
+- Unicode tests for æ, ø, å, emoji, non-Latin names, braces and special characters in event names.
+
+### Changed
+
+- The README is now English-only. Danish remains a supported language for the integration text and examples.
+- Documentation and PR guide now refer to release v1.1.1 and the current default-catalog submission.
+
 ## 1.1.0 — 2026-11-30 (build 24)
 
 ### Added

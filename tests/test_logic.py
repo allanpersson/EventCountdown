@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -289,3 +291,100 @@ def test_delete_after_occurrence_without_year(logic):
 
     assert logic.should_delete_after_occurrence(passed, date(2026, 4, 17)) is True
     assert logic.should_delete_after_occurrence(future, date(2026, 4, 17)) is False
+
+
+def test_danish_special_characters_and_emoji_in_name(logic, da):
+    result = logic.compute_event(
+        make_event(name="Mors fødselsdag 🎂", year=1980),
+        da,
+        date(2026, 4, 17),
+    )
+
+    assert result is not None
+    assert result.full_name == "Mors fødselsdag 🎂 (46 år) om 14 dage"
+
+
+def test_danish_birthday_word_is_detected_case_insensitively(logic, da):
+    result = logic.compute_event(
+        make_event(name="MORS FØDSELSDAG", year=1980),
+        da,
+        date(2026, 4, 17),
+    )
+
+    assert result is not None
+    assert result.full_name == "MORS FØDSELSDAG (46 år) om 14 dage"
+
+
+def test_accented_name_without_birthday_word(logic, en):
+    result = logic.compute_event(
+        make_event(name="Zoë"),
+        en,
+        date(2026, 4, 17),
+    )
+
+    assert result is not None
+    assert result.full_name == "Zoë's birthday in 14 days"
+
+
+def test_emoji_in_plain_name(logic, en):
+    result = logic.compute_event(
+        make_event(name="Mormor 💖"),
+        en,
+        date(2026, 4, 17),
+    )
+
+    assert result is not None
+    assert result.full_name == "Mormor 💖's birthday in 14 days"
+
+
+def test_braces_in_name_are_not_format_placeholders(logic, en):
+    result = logic.compute_event(
+        make_event(name="Party {name}", type="event", recurring=False),
+        en,
+        date(2026, 4, 17),
+    )
+
+    assert result is not None
+    assert result.full_name == "Party {name} in 14 days"
+
+
+def test_event_name_with_danish_letters_and_symbols_is_preserved(logic, en):
+    name = "Årsfest på Ærø – 100 % hygge"
+    result = logic.compute_event(
+        make_event(name=name, type="event", recurring=False),
+        en,
+        date(2026, 4, 17),
+    )
+
+    assert result is not None
+    assert result.full_name == f"{name} in 14 days"
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["Ærø", "Ø", "Å", "Søren", "François", "Müller", "Мама", "妈妈", "🎂"],
+)
+def test_unicode_names_are_not_stripped(logic, da, name):
+    result = logic.compute_event(
+        make_event(name=name),
+        da,
+        date(2026, 4, 17),
+    )
+
+    assert result is not None
+    assert name in result.full_name
+
+
+def test_translation_files_are_utf8():
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "event_countdown"
+    strings = json.loads((root / "strings.json").read_text(encoding="utf-8"))
+    danish = json.loads(
+        (root / "translations" / "da.json").read_text(encoding="utf-8")
+    )
+    english = json.loads(
+        (root / "translations" / "en.json").read_text(encoding="utf-8")
+    )
+
+    assert strings == english
+    assert "Fødselsdag" in danish["selector"]["event_type"]["options"]["birthday"]
+    assert "fødselsdag" in danish["config"]["step"]["event"]["data_description"]["name"]

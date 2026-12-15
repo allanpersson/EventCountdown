@@ -2,14 +2,15 @@
 
 <img src="custom_components/event_countdown/brand/icon.png" alt="Event Countdown icon" width="96" align="right">
 
+<!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=allanpersson&repository=hacs-EventCountdown&category=integration)
 [![Marketplace custom repository](https://img.shields.io/badge/Marketplace-custom%20repository-blue.svg)](docs/marketplace.md)
 [![HACS custom repository](https://img.shields.io/badge/HACS-custom-orange.svg)](https://hacs.xyz)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Validate](https://github.com/allanpersson/hacs-EventCountdown/actions/workflows/validate.yml/badge.svg)](https://github.com/allanpersson/hacs-EventCountdown/actions/workflows/validate.yml)
+<!-- ha-marketplace:exclude-end -->
 
 Event Countdown is a Home Assistant integration that creates one sensor per upcoming event — birthdays, anniversaries, and one-time events. Each sensor knows how many days remain, calculates age or anniversary years, can show a picture, and turns `true` when the event is close enough to be shown on a dashboard.
-
-> **Dansk?** Der er en dansk gennemgang længere nede i dokumentet.
 
 ![Example dashboard with upcoming events](images/dashboard-example.png)
 
@@ -28,13 +29,14 @@ Event Countdown is a Home Assistant integration that creates one sensor per upco
 - Leap-day events work in non-leap years (29 February is shown as 28 February).
 - One-time events can be removed automatically after they occur.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 Requires Home Assistant 2024.12 or newer.
 
 ### Marketplace (Home Assistant 2026.11+) or HACS
 
-This repository is being prepared for the Marketplace default catalog. Until it is listed, add it as a custom repository:
+The default-catalog pull request is in review. Until it is merged, add the repository as a custom repository:
 
 1. Open **Settings → Marketplace** (or **HACS → Integrations** on Home Assistant 2026.10 and older).
 2. Choose **Add from link** / **Custom repositories** and enter:
@@ -58,6 +60,7 @@ See [docs/marketplace.md](docs/marketplace.md) for the default-catalog status an
 ### Manual
 
 Download `event_countdown.zip` from the [latest release](https://github.com/allanpersson/hacs-EventCountdown/releases/latest) and extract it to `config/custom_components/event_countdown/` so that `manifest.json` sits directly in that folder. Restart Home Assistant and add the integration as above.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -67,7 +70,7 @@ The global settings entry stores the language:
 
 - **Automatic** (default) follows the language configured in Home Assistant.
 - **English**
-- **Dansk**
+- **Danish (Dansk)**
 
 The text is available in English and Danish. Other languages fall back to English.
 
@@ -109,10 +112,10 @@ The `full_name` attribute is built from the event name, type, and the configured
 | `anniversary` | `Wedding anniversary` | 2016 | *Wedding anniversary (10 years) in 5 days* |
 | `event` | `Summer holiday` | — | *Summer holiday in 60 days* |
 
-**Dansk**
+**Danish**
 
-| Type | Navn | År | Eksempel `full_name` |
-|------|------|----|----------------------|
+| Type | Name | Year | Example `full_name` |
+|------|------|------|---------------------|
 | `birthday` | `Mors fødselsdag` | — | *Mors fødselsdag om 14 dage* |
 | `birthday` | `Mors fødselsdag` | 1980 | *Mors fødselsdag (46 år) om 14 dage* |
 | `birthday` | `Mor` | 1980 | *Mor fylder 46 år om 14 dage* |
@@ -121,6 +124,10 @@ The `full_name` attribute is built from the event name, type, and the configured
 | `event` | `Sommerferie` | — | *Sommerferie om 60 dage* |
 
 If the name already contains "birthday" / "fødselsdag", it is used as-is and the age is shown in parentheses. If it does not, the integration adds "`name`'s birthday" / "`navn`s fødselsdag" with a correct possessive for names ending in s. Anniversaries keep the name as written and show the number of years in parentheses.
+
+### International characters
+
+Event names and picture paths can contain Danish letters (`æ`, `ø`, `å`), accents, emoji, apostrophes, and other Unicode characters. All text is stored and rendered as UTF-8, and the integration does not strip or transliterate special characters. Home Assistant derives the entity ID from the event name; if the generated ID is not what you want, change it under the entity's settings.
 
 ### Recurring, one-time, and leap days
 
@@ -245,7 +252,7 @@ automation:
 Set the language in the global settings entry (**Configure** on the Event Countdown entry):
 
 - **Automatic** follows **Settings → System → General → Language** in Home Assistant.
-- **English** and **Dansk** force the `full_name` text.
+- **English** and **Danish (Dansk)** force the `full_name` text.
 - The sensor state is language-independent; only `full_name` changes with the language.
 
 Changing the language reloads the sensors. If you use Automatic and change Home Assistant's language, reload the integration or restart Home Assistant.
@@ -286,6 +293,15 @@ logger:
     custom_components.event_countdown: debug
 ```
 
+## Removing the integration
+
+1. Go to **Settings → Devices & services → Event Countdown**.
+2. Delete each event you no longer need, then delete the global settings entry.
+3. If the integration was installed manually, remove `config/custom_components/event_countdown/`. In HACS or the Marketplace, use **Remove** / **Uninstall** instead.
+4. Restart Home Assistant.
+
+Normal Home Assistant backup retention applies after removal.
+
 ## Versioning and releases
 
 The public version is SemVer (`MAJOR.MINOR.PATCH`). `build.json` also tracks an internal, monotonically increasing build number and the combined `full_version` (`MAJOR.MINOR.PATCH+build.N`). The manifest version matches the public version. Releases are built by GitHub Actions as `event_countdown.zip`, with `manifest.json` at the archive root, so Marketplace and HACS can install them directly.
@@ -294,77 +310,6 @@ The public version is SemVer (`MAJOR.MINOR.PATCH`). `build.json` also tracks an 
 
 - Maintainer and current developer: [@allanpersson](https://github.com/allanpersson)
 - Original developer: [@CagosDk](https://github.com/CagosDk), who created the original Event Countdown integration this project is based on.
-
-## Dansk
-
-Event Countdown opretter én sensor pr. begivenhed — fødselsdage, bryllupsdage og enkeltstående begivenheder. Sensoren viser, hvor mange dage der er tilbage, beregner alder eller antal år, kan vise et billede og bliver `true`, når begivenheden er tæt nok på til at blive vist på et dashboard.
-
-### Installation
-
-Kræver Home Assistant 2024.12 eller nyere.
-
-Indtil integrationen er med i Marketplaces standardkatalog, tilføjer du den som et brugerdefineret repository:
-
-1. Åbn **Indstillinger → Marketplace** (eller **HACS → Integrationer** på Home Assistant 2026.10 og ældre).
-2. Vælg **Tilføj fra link** / **Brugerdefinerede repositories**, og indtast `https://github.com/allanpersson/hacs-EventCountdown`.
-3. Vælg typen **Integration**, og installér **Event Countdown**.
-4. Genstart Home Assistant, hvis du bliver bedt om det.
-5. Gå til **Indstillinger → Enheder og tjenester → Tilføj integration → Event Countdown**.
-
-Første opsætning opretter den globale indstillingspost. Tilføj din første begivenhed ved at bruge **Tilføj integration → Event Countdown** igen.
-
-### Felter
-
-| Felt | Påkrævet | Standard | Beskrivelse |
-|------|----------|----------|-------------|
-| `name` / Navn | Ja | — | Begivenhedens navn, fx `Mors fødselsdag`. |
-| `day` / Dag | Ja | 1 | Dag i måneden (1–31). |
-| `month` / Måned | Ja | Januar | Måned på året. |
-| `year` / År | Nej | — | Fødselsår eller bryllupsår. Til enkeltstående begivenheder: begivenhedens år. |
-| `type` / Type | Ja | `birthday` | `birthday`, `anniversary` eller `event`. |
-| `soon` | Ja | 30 | Antal dage før begivenheden, hvor sensoren bliver `true`. `0` = kun på dagen. |
-| `picture` / Billedsti | Nej | — | Lokal billedsti, fx `/local/billeder/mor.jpg`. |
-| `recurring` / Gentages hvert år | Ja | afhænger af type | Til = gentages hvert år. Fra = springes over, når datoen er passeret. |
-| `disabled` / Deaktiveret | Ja | fra | Til = ignoreres, indtil du aktiverer den igen. |
-| `delete_after_occurrence` | Ja | fra | Til = begivenheden og dens konfiguration fjernes efter den har været. Gælder kun, når `recurring` er fra. |
-
-### Eksempler
-
-- `Mors fødselsdag`, år 1980 → *Mors fødselsdag (46 år) om 14 dage*
-- `Mor`, år 1980 → *Mor fylder 46 år om 14 dage*
-- `Bryllupsdag`, år 2016 → *Bryllupsdag (10 år) om 5 dage*
-- `Sommerferie` → *Sommerferie om 60 dage*
-
-Hvis navnet allerede indeholder "fødselsdag", bruges det som skrevet, og alderen vises i parentes. Ellers tilføjer integrationen "s fødselsdag" på dansk (med korrekt ejefald for navne, der ender på s).
-
-### Dashboard
-
-```yaml
-type: tile
-entity: sensor.mor
-name: Mor
-show_entity_picture: true
-state_content:
-  - full_name
-visibility:
-  - condition: state
-    entity: sensor.mor
-    state: "true"
-```
-
-Sensoren er `true`, når begivenheden er inden for tærsklen. Brug det til at skjule kortet indtil da. `full_name` vises med `state_content`, og billedet vises med `show_entity_picture`.
-
-### Fejlfinding
-
-- **Kortet viser `true`/`false`:** brug `state_content: [full_name]` på et Tile-kort eller `type: attribute` på et Entities-kort.
-- **Sensoren er `false`:** kontrollér **Vis som kommende inden for (dage)**. Sæt den til 365, hvis du altid vil vise begivenheden.
-- **Billedet vises ikke:** filen skal ligge i `config/www/`, og stien skal starte med `/local/`.
-- **Forkert alder:** feltet **År** skal være fødselsåret, ikke året for den næste fest.
-- **29. februar:** i ikke-skudår vises begivenheden 28. februar.
-
-### Privatliv
-
-Alt kører lokalt. Navne, datoer, billeder og beregnede værdier bliver i din egen Home Assistant-installation. Integrationen laver ingen netværkskald.
 
 ## License
 

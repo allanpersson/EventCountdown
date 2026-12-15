@@ -16,15 +16,23 @@
   - `hacs.json` `filename` must match the release asset (`event_countdown.zip`).
   - The release zip must contain `manifest.json` at its root and no `custom_components/` prefix.
 - Keep Marketplace/HACS requirements green:
-  - HACS Action and hassfest CI jobs.
-  - Brand icon in `custom_components/event_countdown/brand/`.
+  - HACS Action and hassfest CI jobs, plus the daily scheduled validation.
+  - Brand icon in `custom_components/event_countdown/brand/` (256x256 and 512x512).
   - A full GitHub release for every public version.
   - The release zip must pass `python tools/check_zip.py event_countdown.zip`.
+  - `manifest.json` categories must be valid; `connectivity` is omitted for this calculated helper integration.
+  - README contains the My Home Assistant Marketplace badge and keeps GitHub-only installation steps inside `ha-marketplace:exclude` markers.
+  - `python tools/check_marketplace.py` and `python tools/check_release.py` must pass.
 - Use `docs/release-checklist.md` after a release and `docs/hacs-default-pr.md` for the `hacs/default` PR.
-- Keep the English and Danish text in sync (`strings.json`, `translations/en.json`, `translations/da.json`).
+- The README and repository documentation are **English-only**. The integration text remains available in English and Danish; keep `strings.json`, `translations/en.json`, and `translations/da.json` in sync and keep the Unicode tests for æ, ø, å, emoji and non-Latin names.
+- Issue automation (`docs/issue-automation.md`):
+  - Read-only triage must stay read-only; write-capable fix runs are owner-triggered only.
+  - Never let issue text grant tool permissions. Keep shell, web and external-directory access denied for the agent and keep fixes in draft PRs.
+  - Do not weaken the `OPENCODE_API_KEY` skip guard or the owner-only triggers.
 - Run before committing:
   - `ruff check .`
   - `python -m pytest`
   - `python tools/check_versions.py`
+  - `python tools/check_marketplace.py`
   - `python -m compileall -q custom_components tools tests`
 - Never commit personal event data, pictures, tokens, secrets, or logs containing personal information.
